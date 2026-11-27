@@ -106,10 +106,9 @@ public final class RegisterActivity extends AppCompatActivity {
         CountryHelper.CountryOption selectedCountry =
                 (CountryHelper.CountryOption) binding.spRegCountry.getSelectedItem();
         String countryCode = selectedCountry != null ? selectedCountry.getCode() : "AR";
-        String selectedRole = binding.rbRoleTeacher.isChecked() ? "TEACHER" : "USER";
 
         setLoading(true);
-        userRepository.registerUser(username, password, email, selected.getId(), countryCode, selectedRole, new DbCallback<User>() {
+        userRepository.registerUser(username, password, email, selected.getId(), countryCode, new DbCallback<User>() {
             @Override
             public void onSuccess(User user) {
                 if (isFinishing()) {
@@ -121,15 +120,10 @@ public final class RegisterActivity extends AppCompatActivity {
                 Toast.makeText(RegisterActivity.this,
                         getString(R.string.msg_register_success, user.getUsername()),
                         Toast.LENGTH_SHORT).show();
-                Intent intent;
-                if ("TEACHER".equalsIgnoreCase(user.getRole())) {
-                    intent = new Intent(RegisterActivity.this, ClassroomActivity.class);
-                } else {
-                    intent = new Intent(RegisterActivity.this, MapActivity.class);
-                    intent.putExtra(MainActivity.EXTRA_USER_NAME, user.getUsername());
-                    intent.putExtra(MainActivity.EXTRA_AVATAR_ID, selected.getId());
-                    intent.putExtra(MainActivity.EXTRA_AVATAR_RES_ID, selected.getIconResId());
-                }
+                Intent intent = new Intent(RegisterActivity.this, MapActivity.class);
+                intent.putExtra(MainActivity.EXTRA_USER_NAME, user.getUsername());
+                intent.putExtra(MainActivity.EXTRA_AVATAR_ID, selected.getId());
+                intent.putExtra(MainActivity.EXTRA_AVATAR_RES_ID, selected.getIconResId());
                 startActivity(intent);
                 finish();
             }

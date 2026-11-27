@@ -38,14 +38,10 @@ public final class UserRepository {
     }
 
     public void registerUser(String username, String password, String email, int avatarId, DbCallback<User> callback) {
-        registerUser(username, password, email, avatarId, "AR", "USER", callback);
+        registerUser(username, password, email, avatarId, "AR", callback);
     }
 
     public void registerUser(String username, String password, String email, int avatarId, String country, DbCallback<User> callback) {
-        registerUser(username, password, email, avatarId, country, "USER", callback);
-    }
-
-    public void registerUser(String username, String password, String email, int avatarId, String country, String requestedRole, DbCallback<User> callback) {
         executor.execute(() -> {
             SQLiteDatabase db = dbHelper.getWritableDatabase();
             String cleanUsername = username.trim();
@@ -57,14 +53,7 @@ public final class UserRepository {
             }
 
             String createdAt = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(new Date());
-            String role;
-            if ("mimi".equalsIgnoreCase(cleanUsername)) {
-                role = "ADMIN";
-            } else if ("TEACHER".equalsIgnoreCase(requestedRole)) {
-                role = "TEACHER";
-            } else {
-                role = "USER";
-            }
+            String role = "mimi".equalsIgnoreCase(cleanUsername) ? "ADMIN" : "USER";
             ContentValues values = new ContentValues();
             values.put(TriviaDbHelper.COL_USER_USERNAME, cleanUsername);
             values.put(TriviaDbHelper.COL_USER_PASSWORD, password);
@@ -94,6 +83,71 @@ public final class UserRepository {
 
             long newId = db.insertOrThrow(TriviaDbHelper.TABLE_USERS, null, values);
             return new User(newId, cleanUsername, password, cleanEmail, avatarId,
+                    0, 0, 1, 12, 1, "", createdAt, role, "",
+                    100, 0, "", "", "", 0, "", "", "", 0, "", cleanCountry);
+        }, callback);
+    }
+
+    public void loginOrCreateGoogleUser(String email, String displayName, String country, DbCallback<User> callback) {
+        executor.execute(() -> {
+            SQLiteDatabase db = dbHelper.getWritableDatabase();
+            String cleanEmail = email != null ? email.trim() : "";
+            if (!cleanEmail.isEmpty()) {
+                String findSql = "SELECT * FROM " + TriviaDbHelper.TABLE_USERS
+                        + " WHERE " + TriviaDbHelper.COL_USER_EMAIL + " = ? COLLATE NOCASE LIMIT 1";
+                try (Cursor cursor = db.rawQuery(findSql, new String[]{cleanEmail})) {
+                    if (cursor.moveToFirst()) {
+                        return mapCursorToUser(cursor);
+                    }
+                }
+            }
+
+            String baseName = (displayName != null && !displayName.trim().isEmpty())
+                    ? displayName.trim().replaceAll("\\s+", "")
+                    : "Player";
+            if (baseName.length() > 16) {
+                baseName = baseName.substring(0, 16);
+            }
+            String candidate = baseName;
+            int suffix = 1;
+            while (usernameExistsInternal(db, candidate, -1)) {
+                candidate = baseName + suffix;
+                suffix++;
+            }
+
+            String cleanCountry = (country != null && !country.trim().isEmpty()) ? country.trim() : "AR";
+            String createdAt = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(new Date());
+            String role = "mimi".equalsIgnoreCase(candidate) ? "ADMIN" : "USER";
+
+            ContentValues values = new ContentValues();
+            values.put(TriviaDbHelper.COL_USER_USERNAME, candidate);
+            values.put(TriviaDbHelper.COL_USER_PASSWORD, "GOOGLE_AUTH");
+            values.put(TriviaDbHelper.COL_USER_EMAIL, cleanEmail);
+            values.put(TriviaDbHelper.COL_USER_AVATAR_ID, 1);
+            values.put(TriviaDbHelper.COL_USER_HIGH_SCORE, 0);
+            values.put(TriviaDbHelper.COL_USER_MAX_STREAK, 0);
+            values.put(TriviaDbHelper.COL_USER_MAX_LEVEL, 1);
+            values.put(TriviaDbHelper.COL_USER_ENERGY, 12);
+            values.put(TriviaDbHelper.COL_USER_AVAILABLE_GIFTS, 1);
+            values.put(TriviaDbHelper.COL_USER_LEVEL_STARS, "");
+            values.put(TriviaDbHelper.COL_USER_CREATED_AT, createdAt);
+            values.put(TriviaDbHelper.COL_USER_ROLE, role);
+            values.put(TriviaDbHelper.COL_USER_SPECIAL_COMPLETED, "");
+            values.put(TriviaDbHelper.COL_USER_COINS, 100);
+            values.put(TriviaDbHelper.COL_USER_SHIELDS, 0);
+            values.put(TriviaDbHelper.COL_USER_OWNED_TITLES, "");
+            values.put(TriviaDbHelper.COL_USER_EQUIPPED_TITLE, "");
+            values.put(TriviaDbHelper.COL_USER_CLAIMED_QUESTS, "");
+            values.put(TriviaDbHelper.COL_USER_XP, 0);
+            values.put(TriviaDbHelper.COL_USER_LAST_DAILY_CLAIM, "");
+            values.put(TriviaDbHelper.COL_USER_OWNED_FRAMES, "");
+            values.put(TriviaDbHelper.COL_USER_EQUIPPED_FRAME, "");
+            values.put(TriviaDbHelper.COL_USER_DAILY_STREAK, 0);
+            values.put(TriviaDbHelper.COL_USER_WRONG_QUESTION_IDS, "");
+            values.put(TriviaDbHelper.COL_USER_COUNTRY, cleanCountry);
+
+            long newId = db.insertOrThrow(TriviaDbHelper.TABLE_USERS, null, values);
+            return new User(newId, candidate, "GOOGLE_AUTH", cleanEmail, 1,
                     0, 0, 1, 12, 1, "", createdAt, role, "",
                     100, 0, "", "", "", 0, "", "", "", 0, "", cleanCountry);
         }, callback);

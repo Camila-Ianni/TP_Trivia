@@ -153,6 +153,19 @@
                         android:textStyle="bold"
                         android:textAllCaps="false"
                         android:stateListAnimator="@null" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnGoogleSignIn"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_btn_pill_white"
+                        android:text="@string/btn_google_signin"
+                        android:textColor="@color/ref_text_dark"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textAllCaps="false"
+                        android:stateListAnimator="@null" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
         </LinearLayout>

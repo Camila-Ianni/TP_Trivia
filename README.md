@@ -28,7 +28,7 @@ Aplicación móvil nativa desarrollada en **Java** para Android con estética ar
 
 ### 1. Splash Screen, Autenticación y Roles (SQLite)
 - **Splash Screen animado** (`SplashActivity`): presentación inicial con animación overshoot de la mascota antes de ingresar al Login.
-- **Login y Registro** (`MainActivity`, `RegisterActivity`): validación de credenciales en SQLite, usuario único (`UNIQUE COLLATE NOCASE`) y selector de avatar.
+- **Login, Registro y Google Sign-In (SQLite + Firebase Auth):** validación de credenciales en SQLite (con usuario admin `mimi` precargado), usuario único (`UNIQUE COLLATE NOCASE`), selector de avatar y país, e inicio de sesión con **Google** mediante **Firebase Authentication**.
 - **Aislamiento de roles (`ADMIN` vs `USER`)**: el administrador (`mimi`) accede a la gestión completa de usuarios y preguntas; los jugadores acceden al mapa, perfil, misiones, ranking y duelos.
 
 ### 2. Mapa Interactivo, Dificultades y Batallas contra Jefes
