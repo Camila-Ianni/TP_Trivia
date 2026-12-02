@@ -219,6 +219,10 @@ public class TriviaDbHelper extends SQLiteOpenHelper {
         }
     }
 
+    @Override
+    public void onDowngrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+    }
+
     private void seedDefaultAdmin(SQLiteDatabase db) {
         ContentValues values = new ContentValues();
         values.put(COL_USER_USERNAME, "mimi");
