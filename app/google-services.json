@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "40681532516",
+    "project_id": "mindclash-db494",
+    "storage_bucket": "mindclash-db494.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:40681532516:android:5ceb726a415a069c1b8371",
+        "android_client_info": {
+          "package_name": "com.example.triviamaster"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "40681532516-i98iokau25k43kb8d812nenjuaqbtf9u.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.triviamaster",
+            "certificate_hash": "2e24c5a8a613eec1ac0179a16313379a22b87e40"
+          }
+        },
+        {
+          "client_id": "40681532516-oglrr5uv1ooakkatc4lgt8ofkfckd5ps.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAtkqKjNFQg80hkug2ofJYGCLkEW9U65QI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "40681532516-oglrr5uv1ooakkatc4lgt8ofkfckd5ps.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
